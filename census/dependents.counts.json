@@ -1,0 +1,16 @@
+{
+  "jsforce": {
+    "listed": 523,
+    "fork": 195,
+    "stale": 250,
+    "archived": 1,
+    "kept": 77
+  },
+  "simple-salesforce": {
+    "listed": 586,
+    "fork": 366,
+    "stale": 133,
+    "archived": 0,
+    "kept": 87
+  }
+}

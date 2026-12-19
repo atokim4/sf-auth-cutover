@@ -1,0 +1,422 @@
+[
+ {
+  "repo": "chanvines/ciam-optimizely-entra-external-id",
+  "sha": "5c72ebd1f92e966ed3475d05c00f4f4795697f32",
+  "file": "tests/MfaEnrollmentChecks/Program.cs",
+  "line": 176,
+  "flow": "oauth-password",
+  "verdict": "false-positive",
+  "note": "Microsoft Entra External ID native auth grant_type=password in a test; Salesforce only mentioned elsewhere in the file. Fixed: context judged within 40 lines, other IdPs win when closer. Fixture negative/EntraNativeAuthTest.cs",
+  "phase": "detector-v1"
+ },
+ {
+  "repo": "kamikaze1120/salesforce-delivery-agent",
+  "sha": "900c645276c34a4b0f1c343f8d2543a0c63afad0",
+  "file": "lib/handler.mjs",
+  "line": 228,
+  "flow": "oauth-password",
+  "verdict": "false-positive",
+  "note": "Supabase/GoTrue 'token?grant_type=password' sign-in next to a Salesforce OAuth web-server callback. Fixed: GoTrue literal shape + nearest-provider rule. Fixture negative/gotrue-signin.mjs",
+  "phase": "detector-v1"
+ },
+ {
+  "repo": "k-sandhu/emulators",
+  "sha": "82e6fc48fc735b1f3407ad3570cd5344525691c6",
+  "file": "src/emulators/mcp/servers/workspace_crm.py",
+  "line": 3422,
+  "flow": "client-credentials",
+  "verdict": "false-positive",
+  "note": "Amadeus client credentials in a multi-API emulator module. Fixed by the same nearby-context rule; 'ready' now needs a medium/high finding. Fixture negative/travel_tools.py",
+  "phase": "detector-v1"
+ },
+ {
+  "repo": "jottley/spring-salesforce",
+  "sha": "c457c0b58bd929094b90863c927acbc74df64dd7",
+  "file": "src/main/java/org/springframework/salesforce/client/BaseSalesforceFactory.java",
+  "line": 123,
+  "flow": "oauth-password",
+  "verdict": "correct",
+  "note": "map.add(\"grant_type\", \"password\") posted to the token URL",
+  "phase": "detector-v1"
+ },
+ {
+  "repo": "wso2-extensions/esb-connector-salesforcerest",
+  "sha": "f187ae6cef061d766e33fe719baf82be5adf48ce",
+  "file": "src/main/java/org/wso2/carbon/salesforce/connector/SalesforceSOAPLoginHandler.java",
+  "line": 56,
+  "flow": "soap-login",
+  "verdict": "correct",
+  "note": "hand-built partner SOAP <urn:login> envelope; the connector also has a client credentials handler",
+  "phase": "detector-v1"
+ },
+ {
+  "repo": "MSPbotsAIFramework/salesforce-mcp",
+  "sha": "de27bf6be780df50c19e73c3dfe0bc8921626a6d",
+  "file": "src/salesforce_mcp/api_client.py",
+  "line": 166,
+  "flow": "soap-login",
+  "verdict": "correct",
+  "note": "SOAP login() envelope for the username/password path, next to a client credentials path",
+  "phase": "detector-v1"
+ },
+ {
+  "repo": "MulliganFunding/async-simple-salesforce",
+  "sha": "d04c9c9acb11550962a4d19a9a1d5bceaf5e3e46",
+  "file": "simple_salesforce/aio/login.py",
+  "line": 129,
+  "flow": "oauth-password",
+  "verdict": "correct",
+  "note": "async port of simple-salesforce: token_data grant_type password (and a SOAP envelope at 107)",
+  "phase": "detector-v2-random-sample"
+ },
+ {
+  "repo": "tonyvince/syncforce",
+  "sha": "ec6eed2c0d66b88a584e1f78e24213786f2bc72f",
+  "file": "app/services/salesforce_service.rb",
+  "line": 6,
+  "flow": "oauth-password",
+  "verdict": "correct",
+  "note": "Restforce.new(username:, password:, client_id:)",
+  "phase": "detector-v2-random-sample"
+ },
+ {
+  "repo": "LHanmanthu/BIZPILOT_AI",
+  "sha": "8cfe5bfad2618d865f56d767ead5ddc68995c5d1",
+  "file": "backend-genkit/functions/src/config/salesforceAuth.ts",
+  "line": 39,
+  "flow": "oauth-password",
+  "verdict": "correct",
+  "note": "axios POST login.salesforce.com/services/oauth2/token grant_type password",
+  "phase": "detector-v2-random-sample"
+ },
+ {
+  "repo": "23H51A62B9/bizpilot-ai",
+  "sha": "3273125a51370c2a104739dce8e7d5e5943919f5",
+  "file": "backend-genkit/functions/src/config/salesforceAuth.ts",
+  "line": 39,
+  "flow": "oauth-password",
+  "verdict": "correct",
+  "note": "same code as LHanmanthu/BIZPILOT_AI (a copy, not a GitHub fork); both counted",
+  "phase": "detector-v2-random-sample"
+ },
+ {
+  "repo": "tim-kornish-cloud/Data-Engineering-Practice",
+  "sha": "c0a82d55f02b510e0e30771da2778a4cbce5d338",
+  "file": "main/custom_db_utilities.py",
+  "line": 77,
+  "flow": "soap-login",
+  "verdict": "correct",
+  "note": "simple-salesforce Salesforce(username, password, security_token)",
+  "phase": "detector-v2-random-sample"
+ },
+ {
+  "repo": "Jethva-Parthiv/OpsPilot",
+  "sha": "3ba496f010f70698af1dc47dad71735c01e63729",
+  "file": "backend/integrations/salesforce.py",
+  "line": 12,
+  "flow": "soap-login",
+  "verdict": "correct",
+  "note": "simple-salesforce with security_token and domain",
+  "phase": "detector-v2-random-sample"
+ },
+ {
+  "repo": "mintmcp/salesforce-mcp",
+  "sha": "938b84b4a9c10bf4b3936307fb2bc1ae919eb84f",
+  "file": "src/salesforce_mcp/auth.py",
+  "line": 72,
+  "flow": "soap-login",
+  "verdict": "correct",
+  "note": "simple-salesforce username/password/security_token branch",
+  "phase": "detector-v2-random-sample"
+ },
+ {
+  "repo": "pramod-nanu/MultiAgent_Salesforce_Email",
+  "sha": "f3092cbd640b83590d6f8fbcd5e5257174fc5d4b",
+  "file": "crm/contacts.py",
+  "line": 28,
+  "flow": "client-credentials",
+  "verdict": "correct",
+  "note": "requests POST https://{domain}/services/oauth2/token client_credentials",
+  "phase": "detector-v2-random-sample"
+ },
+ {
+  "repo": "n-yoshimura-jp/salesforce-mcp-typescript",
+  "sha": "0395534d5a9ea73bbe35ca1d64118cc6eedc3813",
+  "file": "src/salesforce.ts",
+  "line": 67,
+  "flow": "client-credentials",
+  "verdict": "correct",
+  "note": "URLSearchParams client_credentials",
+  "phase": "detector-v2-random-sample"
+ },
+ {
+  "repo": "SahilH-spec/relay-crm-mcp",
+  "sha": "08e0b66709d0eef5c7c3b7ce7de2daef62cfebbd",
+  "file": "src/relay/salesforce.py",
+  "line": 44,
+  "flow": "client-credentials",
+  "verdict": "correct",
+  "note": "requests POST sf_domain + TOKEN_PATH client_credentials",
+  "phase": "detector-v2-random-sample"
+ },
+ {
+  "repo": "Stwissel/nforce8",
+  "sha": "df38eed3d62f1a2e993cd4f5ce668a041e99e59f",
+  "file": "lib/auth.js",
+  "line": 149,
+  "flow": "oauth-password",
+  "verdict": "false-negative",
+  "note": "nforce8 builds the grant with bopts.grant_type = 'password' (property assignment). Fixed: assignment + subscript forms in JS and Python, nforce authenticate({ username, password }). Fixtures positive/token-opts-assign.js, nforce-org.js, requests_subscript.py",
+  "phase": "clean-probe"
+ },
+ {
+  "repo": "semwalajay83-sem/salesforce-metadata-mcp",
+  "sha": "143b6271e55353116ef2485dc1335b627b06805d",
+  "file": "src/services/salesforce.ts",
+  "line": 310,
+  "flow": "oauth-password",
+  "verdict": "false-negative",
+  "note": "567 KB source file was over the 512 KB size cap and skipped silently. Fixed: cap 2 MiB, skipped files listed in errors",
+  "phase": "clean-probe"
+ },
+ {
+  "repo": "jayekwere/integrationguard",
+  "sha": "36dee29a9fe01fefefde851ee5f078773f45ddc5",
+  "file": null,
+  "line": null,
+  "flow": "none",
+  "verdict": "correct",
+  "note": "grep probe (grant_type, Salesforce(, security_token, .login(, oauth2/token, ...) outside tests found no Salesforce login",
+  "phase": "clean-probe"
+ },
+ {
+  "repo": "raduteodoriu-stack/deal-desk-check",
+  "sha": "20282a5a26fe92ab251da9b47233e76ebd4f9ec2",
+  "file": null,
+  "line": null,
+  "flow": "none",
+  "verdict": "correct",
+  "note": "grep probe (grant_type, Salesforce(, security_token, .login(, oauth2/token, ...) outside tests found no Salesforce login",
+  "phase": "clean-probe"
+ },
+ {
+  "repo": "KaueChristo/sf-regressao",
+  "sha": "e5198837b1a21e4f38b66bdaaed1ffbcfb44d276",
+  "file": null,
+  "line": null,
+  "flow": "none",
+  "verdict": "correct",
+  "note": "grep probe (grant_type, Salesforce(, security_token, .login(, oauth2/token, ...) outside tests found no Salesforce login",
+  "phase": "clean-probe"
+ },
+ {
+  "repo": "Shanksg/clawskills",
+  "sha": "195fcb5d7789fd42396ebae792041ae9393f9a5c",
+  "file": null,
+  "line": null,
+  "flow": "none",
+  "verdict": "correct",
+  "note": "grep probe (grant_type, Salesforce(, security_token, .login(, oauth2/token, ...) outside tests found no Salesforce login",
+  "phase": "clean-probe"
+ },
+ {
+  "repo": "shreyanshdadheech/salesforce-rfp-finder",
+  "sha": "3e0caf0b0ca5d7ef74d8a895de743ab87d82229f",
+  "file": null,
+  "line": null,
+  "flow": "none",
+  "verdict": "correct",
+  "note": "grep probe (grant_type, Salesforce(, security_token, .login(, oauth2/token, ...) outside tests found no Salesforce login",
+  "phase": "clean-probe"
+ },
+ {
+  "repo": "a3n2kwf7k6/salesforce-lead-scraper-python",
+  "sha": "c0cc976dbf6e1496e298e6a9c5b521e407b02bb0",
+  "file": null,
+  "line": null,
+  "flow": "none",
+  "verdict": "correct",
+  "note": "grep probe (grant_type, Salesforce(, security_token, .login(, oauth2/token, ...) outside tests found no Salesforce login",
+  "phase": "clean-probe"
+ },
+ {
+  "repo": "tsubaiso/tsubaiso-intelligence",
+  "sha": "071e4d9ed34b669b4a38eebc1a5210ea8cf6f864",
+  "file": null,
+  "line": null,
+  "flow": "none",
+  "verdict": "correct",
+  "note": "grep probe (grant_type, Salesforce(, security_token, .login(, oauth2/token, ...) outside tests found no Salesforce login",
+  "phase": "clean-probe"
+ },
+ {
+  "repo": "ccorniuk/crm-export-audit",
+  "sha": "f5059047804b34440846d65794100677442bee65",
+  "file": null,
+  "line": null,
+  "flow": "none",
+  "verdict": "correct",
+  "note": "grep probe (grant_type, Salesforce(, security_token, .login(, oauth2/token, ...) outside tests found no Salesforce login",
+  "phase": "clean-probe"
+ },
+ {
+  "repo": "agrc/deq-tanks-salesforce",
+  "sha": "3be56f49b9c697d0b785260d9084801e7979ef35",
+  "file": null,
+  "line": null,
+  "flow": "none",
+  "verdict": "correct",
+  "note": "grep probe (grant_type, Salesforce(, security_token, .login(, oauth2/token, ...) outside tests found no Salesforce login",
+  "phase": "clean-probe"
+ },
+ {
+  "repo": "WPPlugins/salesforce-wordpress-to-lead",
+  "sha": "1510924c2011228128488d8f9f0b06f254d8c209",
+  "file": null,
+  "line": null,
+  "flow": "none",
+  "verdict": "correct",
+  "note": "grep probe (grant_type, Salesforce(, security_token, .login(, oauth2/token, ...) outside tests found no Salesforce login",
+  "phase": "clean-probe"
+ },
+ {
+  "repo": "Provectus-Software-GmbH/SCA_Connectors",
+  "sha": "415ce1309dbd19339815254323979d2ec483415c",
+  "file": null,
+  "line": null,
+  "flow": "none",
+  "verdict": "correct",
+  "note": "grep probe (grant_type, Salesforce(, security_token, .login(, oauth2/token, ...) outside tests found no Salesforce login",
+  "phase": "clean-probe"
+ },
+ {
+  "repo": "vikaskumarwindows/salesforce-python-ext",
+  "sha": "d84a4686396716bebc73cf932b4cbae3dc244893",
+  "file": null,
+  "line": null,
+  "flow": "none",
+  "verdict": "correct",
+  "note": "grep probe (grant_type, Salesforce(, security_token, .login(, oauth2/token, ...) outside tests found no Salesforce login",
+  "phase": "clean-probe"
+ },
+ {
+  "repo": "gauravkr-io/cartridge-compass-skills",
+  "sha": "e010ca6ee85f7865aa915e75153449c7f682ce59",
+  "file": null,
+  "line": null,
+  "flow": "none",
+  "verdict": "correct",
+  "note": "grep probe (grant_type, Salesforce(, security_token, .login(, oauth2/token, ...) outside tests found no Salesforce login",
+  "phase": "clean-probe"
+ },
+ {
+  "repo": "whobert-ai/HieuTruongResumeRepo",
+  "sha": "3fa33bedec537b6d753dc0bd22818244cdfc8f1b",
+  "file": null,
+  "line": null,
+  "flow": "none",
+  "verdict": "correct",
+  "note": "grep probe (grant_type, Salesforce(, security_token, .login(, oauth2/token, ...) outside tests found no Salesforce login",
+  "phase": "clean-probe"
+ },
+ {
+  "repo": "V391/revenue-metrics-layer",
+  "sha": "492f7f3ad621ed8f1dba2ca257e79e7353a04c97",
+  "file": null,
+  "line": null,
+  "flow": "none",
+  "verdict": "correct",
+  "note": "grep probe (grant_type, Salesforce(, security_token, .login(, oauth2/token, ...) outside tests found no Salesforce login",
+  "phase": "clean-probe"
+ },
+ {
+  "repo": "adityrastogi-rgb/signal-cx-insights-agent",
+  "sha": "2e8ff5395bd3272e50515f6f261bc69053ceba72",
+  "file": null,
+  "line": null,
+  "flow": "none",
+  "verdict": "correct",
+  "note": "grep probe (grant_type, Salesforce(, security_token, .login(, oauth2/token, ...) outside tests found no Salesforce login",
+  "phase": "clean-probe"
+ },
+ {
+  "repo": "mambalabsdev/mcp-integration-marketplace-presence-mapper",
+  "sha": "f109d114d0eebaf4c0b215759b2dce77a8243a91",
+  "file": null,
+  "line": null,
+  "flow": "none",
+  "verdict": "correct",
+  "note": "grep probe (grant_type, Salesforce(, security_token, .login(, oauth2/token, ...) outside tests found no Salesforce login",
+  "phase": "clean-probe"
+ },
+ {
+  "repo": "rubianaseem/consent-failclosed-send-guard",
+  "sha": "e6138fd7d5e8873364c206043b2ca5e4ead266fe",
+  "file": null,
+  "line": null,
+  "flow": "none",
+  "verdict": "correct",
+  "note": "grep probe (grant_type, Salesforce(, security_token, .login(, oauth2/token, ...) outside tests found no Salesforce login",
+  "phase": "clean-probe"
+ },
+ {
+  "repo": "unofficialbox/box-agentic-template",
+  "sha": "b24523d479149bcea1850370bfbbc889a5a5cced",
+  "file": null,
+  "line": null,
+  "flow": "none",
+  "verdict": "correct",
+  "note": "grep probe (grant_type, Salesforce(, security_token, .login(, oauth2/token, ...) outside tests found no Salesforce login",
+  "phase": "clean-probe"
+ },
+ {
+  "repo": "amaral-code/crm-service-cloud-security",
+  "sha": "2d7ccaf46d222d9e517c3e50448fe2a9d5d4263d",
+  "file": null,
+  "line": null,
+  "flow": "none",
+  "verdict": "correct",
+  "note": "grep probe (grant_type, Salesforce(, security_token, .login(, oauth2/token, ...) outside tests found no Salesforce login",
+  "phase": "clean-probe"
+ },
+ {
+  "repo": "praneethnaidu1910-cmd/hands-on-labs",
+  "sha": "292fa3270475d0b9969f67d016e66103e8decddd",
+  "file": null,
+  "line": null,
+  "flow": "none",
+  "verdict": "correct",
+  "note": "grep probe (grant_type, Salesforce(, security_token, .login(, oauth2/token, ...) outside tests found no Salesforce login",
+  "phase": "clean-probe"
+ },
+ {
+  "repo": "D0ctorX/crm-csv-cleaner",
+  "sha": "d0dad6d4be16c4b1f66c1b1e0f96b972e7078aa1",
+  "file": null,
+  "line": null,
+  "flow": "none",
+  "verdict": "correct",
+  "note": "grep probe (grant_type, Salesforce(, security_token, .login(, oauth2/token, ...) outside tests found no Salesforce login",
+  "phase": "clean-probe"
+ },
+ {
+  "repo": "apideck-libraries/api-skills",
+  "sha": "e636a95ef7472a41996a8a24d1efffd01260a772",
+  "file": null,
+  "line": null,
+  "flow": "none",
+  "verdict": "correct",
+  "note": "grep probe (grant_type, Salesforce(, security_token, .login(, oauth2/token, ...) outside tests found no Salesforce login",
+  "phase": "clean-probe"
+ },
+ {
+  "repo": "Yuvaraj-3604/Salesforce_CRUD_Web_App",
+  "sha": "e73dd8136c0d722961eb310b3361a2d58b34b7b2",
+  "file": null,
+  "line": null,
+  "flow": "none",
+  "verdict": "correct",
+  "note": "only an authorization_code (web server flow) exchange: not a retiring flow",
+  "phase": "clean-probe"
+ }
+]

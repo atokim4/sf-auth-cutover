@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.venv/
+__pycache__/
+*.pyc
+census/work/
+test/.tmp-fix/
+.npmrc

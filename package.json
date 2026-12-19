@@ -1,0 +1,56 @@
+{
+  "name": "sf-auth-cutover",
+  "version": "0.1.0",
+  "description": "Find and fix Salesforce username-password OAuth and SOAP login() code before the 2027 retirements",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "sf-auth-cutover": "dist/cli.js"
+  },
+  "exports": {
+    "./adapters": "./dist/adapters/index.js",
+    "./detector": "./dist/detector/index.js",
+    "./stub": "./dist/stub/listen.js"
+  },
+  "files": [
+    "dist",
+    "python",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && chmod +x dist/cli.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "stub": "node --experimental-strip-types src/stub/serve.ts",
+    "prepare": "npm run build"
+  },
+  "dependencies": {
+    "@hono/node-server": "^1.19.20",
+    "hono": "^4.13.27",
+    "ts-morph": "^28.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "jsforce": "^3.13.4",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.12"
+  },
+  "keywords": [
+    "salesforce",
+    "oauth",
+    "jsforce",
+    "simple-salesforce",
+    "client-credentials",
+    "jwt-bearer",
+    "migration",
+    "codemod"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/atokim4/sf-auth-cutover.git"
+  }
+}

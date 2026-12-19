@@ -1,0 +1,5 @@
+salesforce:
+  username: int@example.com
+  password: ${SF_PASS}
+  security_token: ${SF_TOKEN} # @expect config-hint
+  domain: login
