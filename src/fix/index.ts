@@ -79,11 +79,14 @@ function fixJsforceLogin(sf: SourceFile, line: number): boolean {
   if (args.length > 1) return false;
   const arg = args[0];
   if (arg && !Node.isObjectLiteralExpression(arg)) return false;
+  // every give-up check runs before the first edit, so a refusal never leaves half a patch behind
+  const oauth2 = arg?.getProperty('oauth2');
+  if (oauth2 && !(Node.isPropertyAssignment(oauth2) && Node.isObjectLiteralExpression(oauth2.getInitializer()))) return false; // oauth2 built elsewhere: recipe
+  const cargs = call.getArguments();
+  if (cargs.length === 3 && !Node.isIdentifier(cargs[2]!)) return false;
 
   // rewrite the call first (positions shift after ctor edits otherwise)
   const recvText = callee.getExpression().getText();
-  const cargs = call.getArguments();
-  if (cargs.length === 3 && !Node.isIdentifier(cargs[2]!)) return false;
   const authorize = `${recvText}.authorize({ grant_type: 'client_credentials' })`;
   if (cargs.length === 3) call.replaceWithText(`${authorize}.then((info) => ${cargs[2]!.getText()}(null, info), ${cargs[2]!.getText()})`);
   else call.replaceWithText(authorize);
@@ -96,8 +99,7 @@ function fixJsforceLogin(sf: SourceFile, line: number): boolean {
     const name = Node.isPropertyAssignment(p) || Node.isShorthandPropertyAssignment(p) ? p.getName() : undefined;
     if (name === 'refreshFn' || name === 'loginUrl') continue;
     if (name === 'oauth2' && Node.isPropertyAssignment(p)) {
-      const init = p.getInitializer();
-      if (!init || !Node.isObjectLiteralExpression(init)) return false; // oauth2 built elsewhere: recipe
+      const init = p.getInitializerIfKindOrThrow(SyntaxKind.ObjectLiteralExpression);
       oauthProps = init.getProperties().filter((q) => !(Node.isPropertyAssignment(q) && q.getName() === 'loginUrl')).map((q) => q.getText());
       continue;
     }

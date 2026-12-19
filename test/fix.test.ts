@@ -81,6 +81,19 @@ describe('jsforce patch, run against the stub', () => {
     expect(r.code).toBe(0);
   }, 60_000);
 
+  it('leaves the file untouched (recipe only) when oauth2 is built elsewhere or the callback is inline', async () => {
+    const src = join(TMP, 'half');
+    await mkdir(src, { recursive: true });
+    const cases = {
+      'shared.ts': "import jsforce from 'jsforce';\nimport { oauth } from './cfg';\nconst conn = new jsforce.Connection({ oauth2: oauth });\nexport const p = conn.login('u', 'p');\n",
+      'inline.ts': "import jsforce from 'jsforce';\nconst conn = new jsforce.Connection({});\nconn.login('u', 'p', (err) => { if (err) throw err; });\n",
+    };
+    for (const [name, text] of Object.entries(cases)) await writeFile(join(src, name), text);
+    const plan = await planFixes(await scanPath(src));
+    expect(plan.patches).toEqual([]);
+    for (const name of Object.keys(cases)) expect(plan.recipes.some((r) => r.file.endsWith(name))).toBe(true);
+  });
+
   it('applyFixes refuses to write over a file that changed after the scan', async () => {
     const src = join(TMP, 'w');
     await mkdir(src, { recursive: true });
